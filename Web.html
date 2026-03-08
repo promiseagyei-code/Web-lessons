@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Learn Web basics</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      width: 100%;
+    }
+
+    body {
+      font-family: "Segoe UI", Arial, sans-serif;
+      line-height: 1.6;
+      color: #333;
+      background-color: #f1f1f1;
+    }
+
+    .topnav {
+      overflow: hidden;
+      background-color: #282A35;
+      color: white;
+      padding: 14px 16px;
+      font-size: 1.3rem;
+      font-weight: bold;
+    }
+
+    .topnav a {
+      float: right;
+      color: white;
+      text-align: center;
+      padding: 14px 16px;
+      text-decoration: none;
+      font-size: 1.1rem;
+    }
+
+    .topnav a:hover {
+      background-color: #04AA6D;
+    }
+
+    .row {
+      display: flex;
+      flex-wrap: wrap;
+    }
+
+    .sidenav {
+      width: 240px;
+      background-color: #fff;
+      padding: 20px 0;
+      border-right: 1px solid #ddd;
+      height: 100vh;
+      position: sticky;
+      top: 0;
+      overflow-y: auto;
+    }
+
+    .sidenav h2 {
+      padding: 12px 24px;
+      font-size: 1.4rem;
+      color: #282A35;
+    }
+
+    .sidenav a {
+      display: block;
+      color: #000;
+      padding: 10px 24px;
+      text-decoration: none;
+      font-size: 1.05rem;
+    }
+
+    .sidenav a.active, .sidenav a:hover {
+      background-color: #04AA6D;
+      color: white;
+    }
+
+    .main {
+      flex: 1;
+      padding: 40px 60px;
+      background: white;
+      min-height: 100vh;
+    }
+
+    h1 {
+      color: #04AA6D;
+      margin-bottom: 20px;
+      font-size: 2.6rem;
+    }
+
+    h2 {
+      color: #282A35;
+      margin: 40px 0 20px;
+      font-size: 1.9rem;
+    }
+
+    .example {
+      background-color: #f9f9f9;
+      border: 1px solid #ddd;
+      border-radius: 6px;
+      margin: 30px 0;
+      overflow: hidden;
+    }
+
+    .example-header {
+      background: #04AA6D;
+      color: white;
+      padding: 12px 20px;
+      font-weight: bold;
+      font-size: 1.1rem;
+    }
+
+    .code-container {
+      display: flex;
+      flex-wrap: wrap;
+    }
+
+    .code-left, .code-right {
+      flex: 1;
+      min-width: 300px;
+      padding: 20px;
+    }
+
+    .code-left {
+      background: #282A35;
+      color: #e0e0e0;
+      font-family: Consolas, monospace;
+      white-space: pre;
+      overflow-x: auto;
+    }
+
+    .code-right {
+      background: #ffffff;
+      border-left: 1px solid #ddd;
+    }
+
+    button.run-btn {
+      background: #04AA6D;
+      color: white;
+      border: none;
+      padding: 10px 24px;
+      margin: 20px 0;
+      border-radius: 4px;
+      font-size: 1.1rem;
+      cursor: pointer;
+    }
+
+    button.run-btn:hover {
+      background: #038c5a;
+    }
+
+    #output {
+      border: 1px solid #ddd;
+      padding: 20px;
+      min-height: 120px;
+      background: #fff;
+      margin-top: 10px;
+      border-radius: 4px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 30px;
+      background: #282A35;
+      color: white;
+      margin-top: 40px;
+    }
+
+    @media (max-width: 900px) {
+      .row { flex-direction: column; }
+      .sidenav {
+        width: 100%;
+        height: auto;
+        position: relative;
+      }
+      .main { padding: 30px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="topnav">
+    Learn Web Basics
+    <a href="#">About</a>
+    <a href="#">Contact</a>
+  </div>
+
+  <div class="row">
+
+    <!-- Sidebar -->
+    <div class="sidenav">
+      <h2>HTML & CSS</h2>
+      <a href="#intro" class="active">Introduction</a>
+      <a href="#html">HTML Basics</a>
+      <a href="#css">CSS Styling</a>
+      <a href="#js">JavaScript Intro</a>
+      <a href="#try">Try it Yourself</a>
+    </div>
+
+    <!-- Main content -->
+    <div class="main">
+
+      <h1>Welcome to Web Learning</h1>
+      <p style="font-size:1.2rem; max-width:800px;">
+        This is a simple educational page inspired by W3Schools.<br>
+        Learn HTML, CSS and JavaScript with examples you can try right here.
+      </p>
+
+      <h2 id="intro">What is Web Development?</h2>
+      <p>
+        Web development is building and maintaining websites.<br>
+        The three core technologies are:
+      </p>
+      <ul style="margin:20px 0 30px 30px; font-size:1.1rem;">
+        <li><strong>HTML</strong> → structure</li>
+        <li><strong>CSS</strong> → presentation</li>
+        <li><strong>JavaScript</strong> → behavior</li>
+      </ul>
+
+      <h2 id="html">HTML Example</h2>
+      <div class="example">
+        <div class="example-header">Basic HTML Structure</div>
+        <div class="code-container">
+          <div class="code-left">
+&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+  &lt;title&gt;My Page&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+
+  &lt;h1&gt;Hello World&lt;/h1&gt;
+  &lt;p&gt;This is my first paragraph.&lt;/p&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;
+          </div>
+          <div class="code-right">
+            <h1>Hello World</h1>
+            <p>This is my first paragraph.</p>
+          </div>
+        </div>
+      </div>
+
+      <h2 id="css">CSS Example</h2>
+      <div class="example">
+        <div class="example-header">Simple CSS Styling</div>
+        <div class="code-container">
+          <div class="code-left">
+p {
+  color: navy;
+  font-size: 1.2rem;
+  text-align: center;
+  background-color: #e0f7fa;
+  padding: 15px;
+  border-radius: 8px;
+}
+          </div>
+          <div class="code-right" style="color:navy; font-size:1.2rem; text-align:center; background:#e0f7fa; padding:15px; border-radius:8px;">
+            This paragraph is styled with CSS!
+          </div>
+        </div>
+      </div>
+
+      <h2 id="js">JavaScript Example</h2>
+      <p>Click the button below to see JavaScript in action:</p>
+
+      <div class="example">
+        <div class="example-header">Click to Change Text</div>
+        <div style="padding:30px; text-align:center;">
+          <p id="demo" style="font-size:1.4rem; margin:30px 0;">Click the button!</p>
+          <button class="run-btn" onclick="changeText()">Change Text</button>
+        </div>
+      </div>
+
+      <h2 id="try">Try it Yourself - Live Preview</h2>
+      <p>Type some HTML below and press Run:</p>
+
+      <textarea id="codeInput" rows="8" style="width:100%; font-family:Consolas; font-size:1.05rem; padding:12px; border:1px solid #ccc; border-radius:4px;">
+<h1>Hello</h1>
+<p>Edit me and press Run!</p>
+      </textarea>
+
+      <br>
+      <button class="run-btn" onclick="runCode()">Run Code</button>
+
+      <div id="output"></div>
+
+    </div>
+
+  </div>
+
+  <footer>
+    © 2026 Simple Web Learning • Inspired by educational style
+  </footer>
+
+  <script>
+    // Simple JS for changing text
+    function changeText() {
+      document.getElementById("demo").innerHTML = "JavaScript is awesome! 🎉<br>Time: " + new Date().toLocaleTimeString();
+    }
+
+    // Live code runner
+    function runCode() {
+      const code = document.getElementById("codeInput").value;
+      const output = document.getElementById("output");
+      output.innerHTML = code;
+    }
+
+    // Highlight current section in sidebar (simple version)
+    window.addEventListener('scroll', () => {
+      const sections = document.querySelectorAll('h2[id]');
+      const menuItems = document.querySelectorAll('.sidenav a');
+
+      let current = '';
+
+      sections.forEach(section => {
+        const sectionTop = section.offsetTop - 100;
+        if (pageYOffset >= sectionTop) {
+          current = section.getAttribute('id');
+        }
+      });
+
+      menuItems.forEach(item => {
+        item.classList.remove('active');
+        if (item.getAttribute('href') === '#' + current) {
+          item.classList.add('active');
+        }
+      });
+    });
+  </script>
+
+</body>
+</html>
